@@ -1,81 +1,105 @@
 /*
   OUR YEAR, WRAPPED — everything you can change lives in this file.
 
-  Numbers marked REAL come from the Muse data package email (Dec 15, 2026).
-  Numbers marked SAMPLE are stand-ins until the full package (wrapped-data.md,
-  calendar.csv) is in hand. Numbers marked JOKE are made up on purpose.
+  Facts come from Muse's write-up (wrapped-data.md + calendar.csv, Dec 15, 2026).
+  Numbers marked JOKE or GUESS are made up on purpose.
 */
 window.WRAPPED = {
-  her: "Anita",               // her name or nickname, as it should appear
-  him: "Russell",             // how you sign it
+  her: "Anita",
+  him: "Russell",
   year: 2026,
 
   // Light privacy: a passcode screen before anything shows.
-  // Set to "" to turn it off. This keeps out casual visitors only;
-  // anyone who reads the site's files can find it.
+  // Set to "" to turn it off. Keeps out casual visitors only.
   passcode: "1225",
   passcodeHint: "Hint: the day we open presents (MMDD)",
 
   // ---- The facts --------------------------------------------------------
-  daysTogether: 108,          // REAL: days together in 2026 (Muse, from messages)
-  daysInYearSoFar: 348,       // Jan 1 to Dec 14, 2026
-  firstDay: "December 18, 2025", // REAL: first day on the Muse calendar
-  sleepovers: 71,             // REAL: about 71 nights incl. possible ones (a floor)
-  photoDays: 22,              // REAL: verified photo days
-  photos: 117,                // REAL: photos found (library stops Oct 26, so a floor)
-  cdSongs: 16,                // REAL: songs on the Christmas CD
+  daysTogether: 108,            // days together in 2026 with message proof
+  daysInYearSoFar: 348,         // Jan 1 to Dec 14, 2026
+  firstDay: "December 18, 2025",// first photo of us on the calendar
+  months: [7, 4, 10, 0, 8, 6, 5, 11, 18, 13, 16, 10], // Dec counts Dec 1-14
+  weekdays: { Mon: 13, Tue: 10, Wed: 11, Thu: 18, Fri: 19, Sat: 18, Sun: 19 },
+  sleepovers: 71,               // widest honest count, still a floor
+  sleepoversProven: 20,
+  photos: 117,
+  photoDays: 22,
+  topPhotoDay: "Morro Bay, May 23 (19 photos)",
+  cdSongs: 16,
+  cdMinutes: 60,
+  cdArtists: 13,
 
-  // Per-month days together. SAMPLE until calendar.csv arrives (sums to 108).
-  months: [5, 6, 8, 7, 9, 8, 10, 9, 11, 12, 11, 12],
-
-  // ---- Assumptions behind the "calculated" stats -------------------------
-  hoursPerDay: 8,             // average hours together on a day we hung out
-  hugsPerDay: 14,
-  mealsPerDay: 2,
-  cookShare: 0.35,            // share of days we cooked something together
-  hungryPerDay: 9,            // times someone said "I'm hungry"
-  kisses: 3141592,            // JOKE: we rounded down
+  // ---- Assumptions behind the calculated stats ---------------------------
+  hoursPerDay: 8,               // GUESS: average hours together per day
+  hugsPerDay: 14,               // GUESS
+  mealsPerDay: 2,               // GUESS
+  hungryPerDay: 9,              // GUESS: times someone said "I'm hungry"
+  kisses: 4000000,              // JOKE: and counting
 
   // ---- Words -------------------------------------------------------------
-  topFive: {                  // SAMPLE: swap in your real inside jokes
-    title: "Things we said the most",
+  whoMoves: {
+    him: "sent most of the “wanna hang out?” texts",
+    her: "sent most of the “omw now” texts this fall",
+  },
+  penny: "Feedings, drop-offs, tagging along, and her stuff slowly moving between houses.",
+  food: "Steak nights, wing night, cookies at yours, and a lot of “what do you want to eat?”",
+  adventures: {
+    title: "Our top five adventures",
     items: [
-      "“What do you want to eat?”",
-      "“I don't know, you pick.”",
-      "“Okay one more episode.”",
-      "“Are you awake?”",
-      "“I miss you” (5 minutes after leaving)",
+      "Camping in Morro Bay",
+      "Universal Studios",
+      "Waterfall hikes all August",
+      "The Golden Gate and the bay",
+      "Beach days in Newport",
     ],
   },
-  personality: {              // SAMPLE
-    name: "The Snack Bandits",
-    blurb: "You two treat every outing as a food tour, run on inside jokes, and never once agreed on where to eat on the first try.",
+  texts: {
+    title: "Texts that started our best days",
+    items: [
+      "“wanna hang out?”",
+      "“head over?”",
+      "“i can be over in like ten min”",
+      "“On my way! now”",
+      "“shlep over?”",
+    ],
   },
-  songs: [                    // SAMPLE titles for the Christmas CD slide
-    "Track 1", "Track 2", "Track 3", "Track 4", "Track 5",
-  ],
+  personality: {
+    name: "The Spontaneous Duo",
+    blurb: "Almost nothing was planned. A “wanna hang out?” in the afternoon, an “omw” within the hour, and the night just happened.",
+  },
+  songs: {
+    "Her picks": ["Call on Me", "All the Things She Said", "Ya Soshla S Uma", "Veter s morya dul", "Latch", "Don't You Worry Child", "I Could Be The One", "ALL THE TIME", "Guilty Conscience", "Art Deco"],
+    "Our songs": ["Bulletproof", "Blow", "Judas"],
+    "My picks": ["Something About Us", "Infinity Repeating", "Don't Speak"],
+  },
+  next: ["Paris", "Tokyo", "Irvine", "A 5k every weekend", "Minecraft with shaders"],
   closing: "Every one of these numbers is my favorite number. Merry Christmas. I love you.",
 
   // ---- Photos -------------------------------------------------------------
-  // Put image files in the photos/ folder and list them here.
-  // Any missing file shows a soft gradient block instead.
+  // Files go in the photos/ folder. Missing files show as soft colored blocks.
   gallery: [
-    { src: "photos/01.jpg", caption: "Where it started" },
-    { src: "photos/02.jpg", caption: "Spring" },
-    { src: "photos/03.jpg", caption: "Summer" },
-    { src: "photos/04.jpg", caption: "That one trip" },
-    { src: "photos/05.jpg", caption: "Fall" },
-    { src: "photos/06.jpg", caption: "Us, lately" },
+    { src: "photos/2026-05-23_IMG_8170.jpg", caption: "Morro Bay" },
+    { src: "photos/2026-05-16_IMG_8113.jpg", caption: "Universal" },
+    { src: "photos/2026-01-07_IMG_6859.jpg", caption: "Newport" },
+    { src: "photos/2026-08-29_P8290165.jpg", caption: "Waterfalls" },
+    { src: "photos/2026-08-30_P8300091.jpg", caption: "The bay" },
+    { src: "photos/2026-09-27_IMG_9566.jpg", caption: "Us" },
   ],
-
-  // Photos scattered in the background of every slide. Add as many as you
-  // like; each slide shows a different handful. Missing files show as soft
-  // colored blocks.
-  collage: Array.from({ length: 24 }, (_, i) => `photos/c${String(i + 1).padStart(2, "0")}.jpg`),
+  // Photos scattered behind every slide; each slide shows a different six.
+  collage: [
+    "2025-12-18_IMG_6571.jpg", "2026-01-07_IMG_6859.jpg", "2026-02-03_IMG_7134.jpg",
+    "2026-02-08_IMG_1996.jpg", "2026-03-21_IMG_7590.jpg", "2026-05-16_IMG_8113.jpg",
+    "2026-05-23_IMG_8170.jpg", "2026-06-11_IMG_8341.jpg", "2026-06-19_IMG_8385.jpg",
+    "2026-07-03_IMG_8496.jpg", "2026-07-05_IMG_8520.jpg", "2026-08-01_IMG_8896.jpg",
+    "2026-08-02_IMG_8911.jpg", "2026-08-08_IMG_8959.jpg", "2026-08-27_P8270028.jpg",
+    "2026-08-28_P8280045.jpg", "2026-08-29_P8290165.jpg", "2026-08-30_P8300091.jpg",
+    "2026-09-18_P9180023.jpg", "2026-09-19_P9190033.jpg", "2026-09-26_IMG_9509.jpg",
+    "2026-09-27_IMG_9566.jpg",
+  ].map(f => "photos/" + f),
 
   // ---- Music --------------------------------------------------------------
-  // Put MP3 files in the music/ folder and list them here; they play in order
-  // and loop. Leave the list empty to use the built-in music-box tune.
+  // MP3s in the music/ folder, listed here, play in order and loop.
+  // Leave empty to use the built-in music-box tune.
   music: [
     // { src: "music/song1.mp3", title: "Song name" },
   ],

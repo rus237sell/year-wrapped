@@ -45,6 +45,12 @@ const rv = (i, html, tag = 'div', cls = '') => `<${tag} class="rv ${cls}" style=
 /* ---------- slides ---------- */
 const S = [];
 const add = (theme, html, extra = {}) => S.push({theme, html, ...extra});
+const barChart = (vals, labels, top) => {
+  const mx = Math.max(...vals, 1);
+  return `<div class="months rv" style="--i:3;grid-template-columns:repeat(${vals.length},minmax(0,1fr))">${vals.map((v, i) =>
+    `<div class="${i === top ? 'top' : ''}"><em>${fmt(v)}</em><b data-h="${v / mx * 100}"></b>${labels[i]}</div>`).join('')}</div>`;
+};
+const list = (items, from = 2) => `<ol class="top5">${items.slice(0, 5).map((t, i) => rv(i + from, esc(t), 'li')).join('')}</ol>`;
 
 add('t-pink', `
   ${blob('--c:#fff;--s:260px;right:-90px;top:60px')}
@@ -55,48 +61,63 @@ add('t-pink', `
   ${rv(2, `Here's our year, wrapped.`, 'p', 'hand')}`);
 
 if (C.firstDay) add('t-butter', `
-  ${blob('--c:#fff;--s:220px;left:-70px;bottom:40px')}
   ${stk(STAR, '--s:54px;--c:#e8346a;right:40px;top:120px')}
-  ${rv(0, 'It all started on', 'p', 'kick')}
+  ${rv(0, 'Our first photo together on the calendar', 'p', 'kick')}
   ${rv(1, esc(C.firstDay), 'h2')}
-  ${rv(2, 'The very first day on our calendar. Day one of a lot of days.', 'p', 'sub')}`);
+  ${rv(2, 'Day one of a lot of days.', 'p', 'sub')}`);
 
 add('t-berry', `
   ${blob('--c:#ff6f98;--s:300px;right:-120px;bottom:-60px')}
   ${stk(HEART, '--s:56px;--c:#ffe788;right:36px;top:110px;--r:-14deg')}
-  ${stk(HEART, '--s:30px;--c:#ffb8cb;left:40px;bottom:110px')}
-  ${rv(0, `This year we spent`, 'p', 'kick')}
+  ${rv(0, 'This year we spent', 'p', 'kick')}
   ${rv(1, cnt(D.days))}
   ${rv(2, 'days together', 'div', 'unit')}
-  ${rv(3, `That's ${D.pct}% of the whole year so far. Greedy? Yes.`, 'p', 'sub')}`);
+  ${rv(3, `About one day in every three. And those are just the ones with receipts.`, 'p', 'sub')}`);
 
 if (mvals) add('t-mint', `
   ${stk(SPARK, '--s:40px;--c:#e8346a;right:34px;top:100px')}
-  ${rv(0, 'Our busiest month', 'p', 'kick')}
+  ${rv(0, 'Our biggest month', 'p', 'kick')}
   ${rv(1, `${MONTHS_LONG[mtop]} was peak us`, 'h2')}
-  ${rv(2, `${fmt(mmax)} days together in ${MONTHS_LONG[mtop]} alone.`, 'p', 'sub')}
-  <div class="months rv" style="--i:3">${mvals.map((v, i) =>
-    `<div class="${i === mtop ? 'top' : ''}"><em>${fmt(v)}</em><b data-h="${mmax ? v / mmax * 100 : 0}"></b>${MONTHS[i][0]}</div>`).join('')}</div>`);
+  ${rv(2, `${fmt(mmax)} days together in ${MONTHS_LONG[mtop]}.${mvals[3] === 0 ? ' April was long distance. We don’t talk about April.' : ''}`, 'p', 'sub')}
+  ${barChart(mvals, MONTHS.map(m => m[0]), mtop)}`, {dur: 8});
+
+if (C.weekdays) {
+  const wl = Object.keys(C.weekdays), wv = wl.map(k => +C.weekdays[k] || 0), wm = Math.max(...wv);
+  const best = wl.filter((k, i) => wv[i] === wm);
+  const full = {Mon:'Mondays',Tue:'Tuesdays',Wed:'Wednesdays',Thu:'Thursdays',Fri:'Fridays',Sat:'Saturdays',Sun:'Sundays'};
+  add('t-sky', `
+    ${stk(HEART, '--s:36px;--c:#e8346a;right:34px;top:104px')}
+    ${rv(0, 'Our favorite day to hang out', 'p', 'kick')}
+    ${rv(1, best.map(b => full[b] || b).join(' and '), 'h2')}
+    ${rv(2, best.length > 1 ? `A tie, ${wm} each. Honestly, any day worked.` : `${wm} times. But honestly, any day worked.`, 'p', 'sub')}
+    ${barChart(wv, wl.map(w => w.slice(0, 2)), wv.indexOf(wm))}`);
+}
 
 add('t-lilac', `
-  ${blob('--c:#fff;--s:240px;left:-80px;top:90px')}
   ${stk(STAR, '--s:44px;--c:#ffe788;right:40px;top:120px')}
   ${rv(0, 'Time together, in minutes', 'p', 'kick')}
   ${rv(1, cnt(D.minutes))}
   ${rv(2, 'minutes', 'div', 'unit')}
   ${rv(3, `About ${fmt(D.hours)} hours. Enough for ${fmt(D.movies)} movies, and we still rewatched the same ones.`, 'p', 'sub')}`);
 
+if (C.whoMoves) add('t-peach', `
+  ${stk(SPARK, '--s:36px;--c:#e8346a;right:34px;top:104px')}
+  ${rv(0, 'Who made the move?', 'p', 'kick')}
+  ${rv(1, 'Honestly, a tie', 'h2')}
+  <div class="duo">
+    ${rv(2, `<span><b>${esc(C.him)}</b> ${esc(C.whoMoves.him)}</span>`)}
+    ${rv(3, `<span><b>${esc(C.her)}</b> ${esc(C.whoMoves.her)}</span>`)}
+  </div>`);
+
 add('t-cherry', `
   ${stk(HEART, '--s:90px;--c:#ff8fb0;right:20px;top:96px;--r:16deg')}
   ${stk(HEART, '--s:44px;--c:#ffb8cb;left:26px;bottom:130px;--r:-10deg')}
-  ${stk(HEART, '--s:26px;--c:#ffe788;right:80px;bottom:90px')}
   ${rv(0, 'Kisses', 'p', 'kick')}
   ${rv(1, cnt(C.kisses))}
   ${rv(2, 'and counting', 'div', 'unit')}
   ${rv(3, 'Give or take. We rounded down.', 'p', 'sub')}`);
 
-add('t-peach', `
-  ${blob('--c:#fff;--s:230px;right:-70px;top:70px')}
+add('t-butter', `
   ${stk(SPARK, '--s:36px;--c:#e8346a;left:34px;top:120px')}
   ${rv(0, 'Hugs given and received', 'p', 'kick')}
   ${rv(1, cnt(D.hugs))}
@@ -106,35 +127,28 @@ add('t-peach', `
 if (C.sleepovers) add('t-sky', `
   ${stk(STAR, '--s:30px;--c:#fff;right:60px;top:110px')}
   ${stk(STAR, '--s:20px;--c:#fff;right:110px;top:160px')}
-  ${stk(SPARK, '--s:26px;--c:#e8346a;left:40px;bottom:140px')}
-  ${rv(0, 'Sleepovers', 'p', 'kick')}
+  ${rv(0, 'Shlep overs', 'p', 'kick')}
   ${rv(1, cnt(C.sleepovers))}
   ${rv(2, 'nights of not saying goodbye', 'div', 'unit')}
-  ${rv(3, 'And that is only the ones we could prove. After September it was basically every night.', 'p', 'sub')}`);
+  ${rv(3, `Only ${fmt(C.sleepoversProven)} we can prove in writing. After September it stopped being a question.`, 'p', 'sub')}`);
 
-add('t-butter', `
+if (C.penny) add('t-lilac', `
+  ${stk(HEART, '--s:50px;--c:#e8346a;right:30px;top:100px;--r:10deg')}
+  ${stk(STAR, '--s:28px;--c:#ffe788;left:40px;bottom:120px')}
+  ${rv(0, 'Special guest star of the year', 'p', 'kick')}
+  ${rv(1, 'Penny', 'h1')}
+  ${rv(2, esc(C.penny), 'p', 'sub')}
+  ${rv(3, 'Times she was the third wheel: all of them.', 'p', 'hand')}`);
+
+add('t-mint', `
   ${stk(HEART, '--s:40px;--c:#e8346a;right:30px;top:100px')}
   ${rv(0, 'The food report', 'p', 'kick')}
   ${rv(1, 'We ate well this year', 'h2')}
   <div class="duo">
     ${rv(2, `${cnt(D.meals)}<span>meals together</span>`)}
-    ${rv(3, `${cnt(D.cooked)}<span>times we cooked together</span>`)}
-    ${rv(4, `${cnt(D.hungry)}<span>times someone said “I'm hungry”</span>`)}
-  </div>`);
-
-/* background collage on every slide */
-const pool = (C.collage || []).filter(Boolean);
-const MINI = [
-  ['-9%','7%','-9deg','34%'],['74%','5%','8deg','34%'],['-12%','38%','6deg','30%'],
-  ['80%','36%','-7deg','30%'],['-6%','72%','5deg','34%'],['72%','74%','-10deg','34%']];
-const TINTS = [['#ffd1df','#ff8fb0'],['#e6dcff','#b6a3ff'],['#d4f5e6','#7fd8b2'],['#fff1b8','#ffc95c'],['#d6ecff','#8cc4f2'],['#ffdcc8','#ff9e7a']];
-function bgCollage(n) {
-  return `<div class="bgc">${MINI.map(([l, t, r, w], k) => {
-    const src = pool.length ? pool[(n * MINI.length + k) % pool.length] : '';
-    const [a, b] = TINTS[(n + k) % TINTS.length];
-    return `<div class="mini" style="left:${l};top:${t};--r:${r};--w:${w};--i:${k};--a:${a};--b:${b}"><div>${src ? `<img src="${esc(src)}" alt="">` : ''}</div></div>`;
-  }).join('')}</div>`;
-}
+    ${rv(3, `${cnt(D.hungry)}<span>times someone said “I'm hungry”</span>`)}
+  </div>
+  ${C.food ? rv(4, esc(C.food), 'p', 'sub') : ''}`);
 
 const tints = [['#ffb8cb','#e8346a'],['#d9ccff','#8f7bff'],['#bff0d9','#38b98a'],['#ffe788','#ffa53d'],['#bfe4ff','#4d9de0'],['#ffc9a8','#ff7a59']];
 const spots = [
@@ -144,34 +158,48 @@ const gal = (C.gallery || []).slice(0, 6);
 add('t-pink', `
   ${rv(0, 'Caught on camera', 'p', 'kick')}
   ${rv(1, `<span data-count="${+C.photos || 0}">0</span> photos`, 'h2')}
-  ${rv(2, `over ${fmt(C.photoDays || 0)} days we remembered to take them.`, 'p', 'sub')}
+  ${rv(2, `on ${fmt(C.photoDays || 0)} days.${C.topPhotoDay ? ` Most snapped: ${esc(C.topPhotoDay)}.` : ''}`, 'p', 'sub')}
   <div class="collage">${gal.map((g, i) => {
     const [l, t, r, w] = spots[i];
     const [a, b] = tints[i % tints.length];
     return `<figure class="pol" style="left:${l};top:${t};--r:${r};--w:${w};--i:${i};--a:${a};--b:${b};margin:0">
       <div class="ph">${g.src ? `<img src="${esc(g.src)}" alt="">` : ''}${HEART}</div>
       <p>${esc(g.caption)}</p></figure>`;
-  }).join('')}</div>`, {noBg: true});
+  }).join('')}</div>`, {noBg: true, dur: 9});
 
-if (C.topFive && C.topFive.items) add('t-mint', `
-  ${stk(STAR, '--s:40px;--c:#ffe788;right:30px;top:96px')}
+if (C.adventures) add('t-butter', `
+  ${stk(STAR, '--s:40px;--c:#e8346a;right:30px;top:96px')}
   ${rv(0, 'Top five', 'p', 'kick')}
-  ${rv(1, esc(C.topFive.title), 'h2')}
-  <ol class="top5">${C.topFive.items.slice(0, 5).map((t, i) => rv(i + 2, esc(t), 'li')).join('')}</ol>`, {dur: 9});
+  ${rv(1, esc(C.adventures.title), 'h2')}
+  ${list(C.adventures.items)}`, {dur: 9});
+
+if (C.texts) add('t-mint', `
+  ${stk(HEART, '--s:40px;--c:#e8346a;right:30px;top:96px')}
+  ${rv(0, 'Top five', 'p', 'kick')}
+  ${rv(1, esc(C.texts.title), 'h2')}
+  ${list(C.texts.items)}`, {dur: 9});
 
 if (C.cdSongs) add('t-lilac', `
   ${rv(0, '<div class="cd"></div>')}
   ${rv(1, 'Our soundtrack', 'p', 'kick')}
   ${rv(2, `${esc(C.cdSongs)} songs on our Christmas CD`, 'h2')}
-  <div class="tracks">${(C.songs || []).map((s, i) => rv(i + 3, esc(s), 'span')).join('')}</div>`);
+  ${rv(3, `About ${esc(C.cdMinutes)} minutes, ${esc(C.cdArtists)} artists, and 0 songs argued over. One made it on twice, in two languages.`, 'p', 'sub')}
+  <div class="tracks">${Object.entries(C.songs || {}).map(([g, arr], k) =>
+    rv(k + 4, `<em>${esc(g)}</em>${arr.map(s => `<span>${esc(s)}</span>`).join('')}`, 'div', 'grp')).join('')}</div>`, {dur: 10});
 
 if (C.personality) add('t-berry', `
   ${blob('--c:#ff6f98;--s:280px;left:-100px;top:60px')}
   ${stk(SPARK, '--s:50px;--c:#ffe788;right:36px;top:110px')}
-  ${stk(HEART, '--s:34px;--c:#ffb8cb;right:70px;bottom:120px')}
   ${rv(0, 'Our couple type is', 'p', 'kick')}
   ${rv(1, esc(C.personality.name), 'h1')}
   ${rv(2, esc(C.personality.blurb), 'p', 'sub')}`, {dur: 9});
+
+if (C.next) add('t-sky', `
+  ${stk(STAR, '--s:44px;--c:#ffe788;right:30px;top:100px')}
+  ${stk(HEART, '--s:30px;--c:#e8346a;left:36px;bottom:120px')}
+  ${rv(0, `Coming up in ${esc(+C.year + 1)}`, 'p', 'kick')}
+  ${rv(1, 'Next year’s side quests', 'h2')}
+  <div class="tracks">${C.next.map((s, i) => rv(i + 2, esc(s), 'span', 'big')).join('')}</div>`);
 
 add('t-pink', `
   ${stk(HEART, '--s:46px;--c:#e8346a;right:22px;top:84px;--r:14deg')}
@@ -181,9 +209,9 @@ add('t-pink', `
       <div><b>${fmt(D.days)}</b><span>days together</span></div>
       <div><b>${fmt(D.minutes)}</b><span>minutes</span></div>
       <div><b>${fmt(C.kisses)}</b><span>kisses (approx.)</span></div>
-      <div><b>${fmt(D.hugs)}</b><span>hugs</span></div>
+      <div><b>${fmt(C.sleepovers || 0)}</b><span>shlep overs</span></div>
       <div><b>${fmt(C.photos || 0)}</b><span>photos</span></div>
-      <div><b>${C.personality ? esc(C.personality.name) : fmt(D.meals)}</b><span>${C.personality ? 'our type' : 'meals'}</span></div>
+      <div><b>${fmt(C.cdSongs || 0)}</b><span>songs on our CD</span></div>
     </div>
     <p class="hand">${esc(C.closing)}</p>
     <p class="hand" style="text-align:right;color:var(--cherry)">Love, ${esc(C.him)}</p>
