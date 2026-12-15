@@ -219,6 +219,20 @@ add('t-pink', `
   <button class="again rv" style="--i:2" id="again">Watch again</button>`, {dur: 0});
 
 /* ---------- player ---------- */
+/* background collage on every slide */
+const pool = (C.collage || []).filter(Boolean);
+const MINI = [
+  ['-9%','7%','-9deg','34%'],['74%','5%','8deg','34%'],['-12%','38%','6deg','30%'],
+  ['80%','36%','-7deg','30%'],['-6%','72%','5deg','34%'],['72%','74%','-10deg','34%']];
+const TINTS = [['#ffd1df','#ff8fb0'],['#e6dcff','#b6a3ff'],['#d4f5e6','#7fd8b2'],['#fff1b8','#ffc95c'],['#d6ecff','#8cc4f2'],['#ffdcc8','#ff9e7a']];
+function bgCollage(n) {
+  return `<div class="bgc">${MINI.map(([l, t, r, w], k) => {
+    const src = pool.length ? pool[(n * MINI.length + k) % pool.length] : '';
+    const [a, b] = TINTS[(n + k) % TINTS.length];
+    return `<div class="mini" style="left:${l};top:${t};--r:${r};--w:${w};--i:${k};--a:${a};--b:${b}"><div>${src ? `<img src="${esc(src)}" alt="" decoding="async">` : ''}</div></div>`;
+  }).join('')}</div>`;
+}
+
 const stage = $('#stage'), bars = $('#bars');
 bars.innerHTML = S.map(() => '<b><i></i></b>').join('');
 const fills = [...bars.querySelectorAll('i')];
