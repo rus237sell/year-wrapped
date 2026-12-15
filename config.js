@@ -24,7 +24,7 @@ window.WRAPPED = {
   sleepoversProven: 20,
   photos: 117,
   photoDays: 22,
-  topPhotoDay: "Morro Bay, May 23 (19 photos)",
+  topPhotoDay: "Crystal Cove, May 23 (19 photos)",
   cdSongs: 16,
   cdMinutes: 60,
   cdArtists: 13,
@@ -46,7 +46,7 @@ window.WRAPPED = {
   adventures: {
     title: "Our top five adventures",
     items: [
-      "Camping in Morro Bay",
+      "Camping at Crystal Cove",
       "Universal Studios",
       "Waterfall hikes all August",
       "The Golden Gate and the bay",
@@ -78,11 +78,11 @@ window.WRAPPED = {
   // ---- Photos -------------------------------------------------------------
   // Files go in the photos/ folder. Missing files show as soft colored blocks.
   gallery: [
-    { src: "photos/2026-05-23_IMG_8170.jpg", caption: "Morro Bay" },
+    { src: "photos/2026-05-23_IMG_8170.jpg", caption: "Crystal Cove" },
     { src: "photos/2026-05-16_IMG_8113.jpg", caption: "Universal" },
     { src: "photos/2026-01-07_IMG_6859.jpg", caption: "Newport" },
-    { src: "photos/2026-08-29_P8290165.jpg", caption: "Waterfalls" },
-    { src: "photos/2026-08-30_P8300091.jpg", caption: "The bay" },
+    { src: "photos/2026-08-02_IMG_8911.jpg", caption: "Waterfalls" },
+    { src: "photos/2026-08-08_IMG_8959.jpg", caption: "The bay" },
     { src: "photos/2026-09-27_IMG_9566.jpg", caption: "Us" },
   ],
   // Photos scattered behind every slide; each slide shows a different six.
