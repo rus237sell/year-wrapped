@@ -109,16 +109,12 @@ ol.top5{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px;counter-
 ol.top5 li{counter-increment:n;display:flex;gap:12px;align-items:center;background:#ffffff88;border-radius:18px;padding:10px 14px;font-weight:800;font-size:17px;line-height:1.2}
 ol.top5 li:before{content:counter(n);flex:none;width:34px;height:34px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font:700 18px Fredoka,sans-serif}
 
-/* cd */
-.cd{width:min(52vw,210px);aspect-ratio:1;border-radius:50%;margin:0 auto 18px;background:conic-gradient(from 20deg,#ffd1e0,#d9ccff,#bfe4ff,#bff0d9,#ffe788,#ffd1e0);position:relative;animation:spin 6s linear infinite;box-shadow:0 12px 30px #0000002a}
-.cd:after{content:"";position:absolute;inset:38%;border-radius:50%;background:var(--bgc);box-shadow:0 0 0 8px #ffffff90}
 .tracks{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .tracks span{background:#ffffff90;border-radius:20px;padding:4px 12px;font-weight:800;font-size:14px}
 .tracks .grp{display:flex;flex-wrap:wrap;gap:5px;width:100%}
 .tracks em{font:700 13px Fredoka,sans-serif;font-style:normal;width:100%;opacity:.8;margin-top:4px}
 .tracks .grp span{font-size:12.5px;padding:3px 10px}
 .tracks span.big{font-size:18px;padding:8px 16px}
-.cd{width:min(34vw,140px)}
 
 /* summary card */
 .card{background:#fff;color:var(--ink);border-radius:26px;padding:20px 18px 18px;box-shadow:0 16px 40px #4a0a2440;position:relative}
@@ -153,8 +149,6 @@ ol.top5 li:before{content:counter(n);flex:none;width:34px;height:34px;border-rad
 @keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
 #hint{font-size:14px;opacity:.85}
 .tip{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:13px;font-weight:800;opacity:.85}
-#np{position:absolute;z-index:21;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:86%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#ffffffc4;color:#3b2a3a;border-radius:30px;padding:5px 14px;font:600 12px Fredoka,sans-serif;pointer-events:none;transition:opacity .4s}
-#np.off{opacity:0}
 #pause{position:absolute;z-index:22;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .2s}
 #pause.on{opacity:1}
 #pause span{background:#0000004d;color:#fff;border-radius:30px;padding:8px 18px;font:700 15px Fredoka,sans-serif}
@@ -171,7 +165,6 @@ ol.top5 li:before{content:counter(n);flex:none;width:34px;height:34px;border-rad
   </div>
   <div id="stage"></div>
   <div id="pause"><span>Paused</span></div>
-  <div id="np" class="off" aria-live="off"></div>
   <section id="gate">
     <div id="lock" class="hide">
       <h1>Hi you.</h1>

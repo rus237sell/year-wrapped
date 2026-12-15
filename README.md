@@ -2,7 +2,7 @@
 
 A tap-through Christmas gift: our year together as story slides.
 
-- `config.js` holds every name, number, caption, photo and song. Change things there.
+- `config.js` holds every name, number, caption and photo. Change things there.
 - `photos/` holds the pictures listed in `config.js` (01.jpg, 02.jpg, ...).
 - `music/` holds MP3s listed in `config.js`. With none listed, a soft music-box tune plays.
 

@@ -179,14 +179,6 @@ if (C.texts) add('t-mint', `
   ${rv(1, esc(C.texts.title), 'h2')}
   ${list(C.texts.items)}`, {dur: 9});
 
-if (C.cdSongs) add('t-lilac', `
-  ${rv(0, '<div class="cd"></div>')}
-  ${rv(1, 'Our soundtrack', 'p', 'kick')}
-  ${rv(2, `${esc(C.cdSongs)} songs on our Christmas CD`, 'h2')}
-  ${rv(3, `About ${esc(C.cdMinutes)} minutes, ${esc(C.cdArtists)} artists, and 0 songs argued over. One made it on twice, in two languages.`, 'p', 'sub')}
-  <div class="tracks">${Object.entries(C.songs || {}).map(([g, arr], k) =>
-    rv(k + 4, `<em>${esc(g)}</em>${arr.map(s => `<span>${esc(s)}</span>`).join('')}`, 'div', 'grp')).join('')}</div>`, {dur: 10});
-
 if (C.personality) add('t-berry', `
   ${blob('--c:#ff6f98;--s:280px;left:-100px;top:60px')}
   ${stk(SPARK, '--s:50px;--c:#ffe788;right:36px;top:110px')}
@@ -211,7 +203,7 @@ add('t-pink', `
       <div><b>${fmt(C.kisses)}</b><span>kisses (approx.)</span></div>
       <div><b>${fmt(C.sleepovers || 0)}</b><span>shlep overs</span></div>
       <div><b>${fmt(C.photos || 0)}</b><span>photos</span></div>
-      <div><b>${fmt(C.cdSongs || 0)}</b><span>songs on our CD</span></div>
+      <div><b>${fmt(D.hugs)}</b><span>hugs</span></div>
     </div>
     <p class="hand">${esc(C.closing)}</p>
     <p class="hand" style="text-align:right;color:var(--cherry)">Love, ${esc(C.him)}</p>
@@ -293,7 +285,6 @@ function show(i, x = '50%', y = '50%') {
   fills.forEach((f, k) => f.style.width = k < i ? '100%' : '0');
   el.querySelectorAll('img').forEach(img => { const drop = () => img.remove(); if (img.complete && !img.naturalWidth) drop(); else img.addEventListener('error', drop); });
   countUp(el);
-  if (running) music.slide(i);
   const again = el.querySelector('#again');
   if (again) again.addEventListener('click', e => { e.stopPropagation(); show(0); });
 }
@@ -341,69 +332,10 @@ addEventListener('keydown', e => {
 document.addEventListener('visibilitychange', () => { if (document.hidden) music.pause(); else if (running) music.resume(); });
 
 /* ---------- music ---------- */
-// Song previews for each slide: looked up on Apple's public search when the
-// page opens (JSONP, so no server is needed) and streamed from Apple.
-const clips = (() => {
-  const want = (C.slideSongs || []).map(x => x && x.title ? x : null);
-  const found = want.map(() => null);
-  const norm = t => String(t || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\u0400-\u04ff]+/g, ' ').trim();
-  const KEY = 'owClips1';
-  let cache = {};
-  try { cache = JSON.parse(localStorage.getItem(KEY) || '{}'); if (Date.now() - (cache.t || 0) > 864e5) cache = {}; } catch (e) {}
-  const save = () => { try { cache.t = cache.t || Date.now(); localStorage.setItem(KEY, JSON.stringify(cache)); } catch (e) {} };
-  function jsonp(url) {
-    return new Promise((res, rej) => {
-      const cb = '__owc' + Math.random().toString(36).slice(2), s = document.createElement('script');
-      const done = () => { clearTimeout(t); delete window[cb]; s.remove(); };
-      const t = setTimeout(() => { done(); rej(new Error('timeout')); }, 9000);
-      window[cb] = d => { done(); res(d); };
-      s.onerror = () => { done(); rej(new Error('load')); };
-      s.src = url + '&callback=' + cb;
-      document.head.appendChild(s);
-    });
-  }
-  const sq = t => norm(t).replace(/ /g, '');
-  function pick(song, results) {
-    const titles = [song.title, ...(song.titles || [])].map(norm);
-    const artists = [song.artist, ...(song.artists || [])].map(sq);
-    const pref = norm(song.prefer || '');
-    const ok = (results || []).filter(r => r.previewUrl && /^https:\/\//.test(r.previewUrl) &&
-      artists.some(a => sq(r.artistName).includes(a)) &&
-      titles.some(t => norm(r.trackName).startsWith(t)));
-    const score = r => (pref && norm(r.trackName + ' ' + r.collectionName).includes(pref) ? 0 : 1000) + norm(r.trackName).length;
-    ok.sort((x, y) => score(x) - score(y));
-    return ok[0] ? { url: ok[0].previewUrl, title: song.title, artist: song.artist } : null;
-  }
-  async function look(i) {
-    const song = want[i], id = song.title + '|' + song.artist;
-    if (cache[id]) { found[i] = cache[id]; return; }
-    const terms = [song.title + ' ' + song.artist];
-    if (song.titles) terms.push(song.titles[0] + ' ' + ((song.artists || [])[0] || ''));
-    for (const term of terms) {
-      try {
-        const d = await jsonp('https://itunes.apple.com/search?media=music&entity=song&limit=25&country=US&term=' + encodeURIComponent(term.trim()));
-        const hit = pick(song, d && d.results);
-        if (hit) { found[i] = cache[id] = hit; save(); return; }
-      } catch (e) { /* try the next way, or give up on this song */ }
-    }
-  }
-  const ready = (async () => {
-    for (let i = 0; i < want.length; i++) if (want[i]) { await look(i).catch(() => {}); }
-  })();
-  // the song for slide i: its own, or the nearest one before it
-  const at = i => { for (let k = Math.min(i, found.length - 1); k >= 0; k--) if (found[k]) return found[k]; return null; };
-  return { ready, at };
-})();
-
 const music = (() => {
   const list = (C.music || []).filter(t => t && t.src);
-  const useClips = !list.length && (C.slideSongs || []).length > 0;
-  const np = $('#np');
-  const iOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
-  let muted = false, paused = false, ctx = null, master = null, timer = null, nextT = 0, step = 0, audio = null, ti = 0;
-  let pl = [], on = 0, curUrl = '', boxOn = false, fadeT = null;
-    // original music-box tune: Cmaj7 - Am7 - Fmaj7 - G6, gentle 8th-note arpeggio
+  let muted = false, ctx = null, master = null, timer = null, nextT = 0, step = 0, audio = null, ti = 0;
+  // original music-box tune: Cmaj7 - Am7 - Fmaj7 - G6, gentle 8th-note arpeggio
   const CH = [[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,64]];
   const PAT = [0,1,2,3,2,1,3,2];
   const MEL = [76,null,74,72,null,74,76,null, 72,null,71,69,null,71,72,null, 69,null,72,77,null,76,74,null, 74,null,71,67,null,71,74,76];
@@ -429,46 +361,6 @@ const music = (() => {
       nextT += e8; step++;
     }
   }
-  function startBox() {
-    if (boxOn) return;
-    try {
-      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-      if (!master) { master = ctx.createGain(); master.connect(ctx.destination); }
-      master.gain.cancelScheduledValues(ctx.currentTime);
-      master.gain.setValueAtTime(0, ctx.currentTime);
-      master.gain.linearRampToValueAtTime(0.9, ctx.currentTime + 2.5);
-      nextT = ctx.currentTime + 0.1; clearInterval(timer); timer = setInterval(sched, 80);
-      if (muted || paused) ctx.suspend();
-      boxOn = true;
-    } catch (err) { /* no audio available */ }
-  }
-  function stopBox() {
-    if (!boxOn) return;
-    boxOn = false;
-    try { master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setValueAtTime(master.gain.value, ctx.currentTime); master.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.6); } catch (e) {}
-    setTimeout(() => { if (!boxOn) clearInterval(timer); }, 700);
-  }
-  function label(c) {
-    if (!np) return;
-    np.classList.add('off');
-    if (!c) return;
-    setTimeout(() => { np.textContent = '\u266A ' + c.title + ' \u00b7 ' + c.artist; np.classList.remove('off'); }, 350);
-  }
-  function fade(a, to, ms, then) {
-    if (iOS || !a) { if (then) then(); return; }   // iPhone ignores volume changes
-    const from = a.volume, t0 = performance.now();
-    const go = now => { const p = Math.min(1, (now - t0) / ms); a.volume = from + (to - from) * p; if (p < 1) requestAnimationFrame(go); else if (then) then(); };
-    requestAnimationFrame(go);
-  }
-  function playClip(c) {
-    if (!c || c.url === curUrl) return;
-    curUrl = c.url; stopBox();
-    const prev = pl[on]; on = 1 - on; const a = pl[on];
-    a.src = c.url; a.loop = true; a.volume = iOS ? 1 : 0;
-    if (!muted && !paused) a.play().then(() => fade(a, 0.85, 500)).catch(() => {});
-    if (prev) fade(prev, 0, 400, () => { prev.pause(); });
-    label(c);
-  }
   return {
     start() {
       if (list.length) {
@@ -477,31 +369,17 @@ const music = (() => {
         audio.addEventListener('ended', () => { ti++; play(); });
         play(); return;
       }
-      if (!useClips) { startBox(); return; }
-      // unlock two players inside the tap, so later slides can start songs on their own
-      pl = [new Audio(), new Audio()];
-      pl.forEach(a => { a.preload = 'auto'; a.playsInline = true; a.setAttribute('playsinline', ''); });
-      const first = clips.at(0);
-      pl.forEach((a, k) => {
-        if (k === 0 && first) { a.src = first.url; a.loop = true; curUrl = first.url; a.volume = iOS ? 1 : 0.85; a.play().catch(() => {}); label(first); }
-        else { a.src = SILENT; a.play().then(() => a.pause()).catch(() => {}); }
-      });
-      on = 0;
-      if (!first) startBox();   // music box until the songs arrive
+      try {
+        ctx = new (window.AudioContext || window.webkitAudioContext)();
+        master = ctx.createGain(); master.gain.value = 0;
+        master.connect(ctx.destination);
+        master.gain.linearRampToValueAtTime(0.9, ctx.currentTime + 2.5);
+        nextT = ctx.currentTime + 0.1; timer = setInterval(sched, 80);
+      } catch (err) { /* no audio available */ }
     },
-    slide(i) {
-      if (!useClips || !pl.length) return;
-      const c = clips.at(i);
-      if (c) playClip(c);
-    },
-    pause() { paused = true; if (audio) audio.pause(); pl.forEach(a => a.pause()); if (ctx) ctx.suspend(); },
-    resume() {
-      paused = false; if (muted) return;
-      if (audio) audio.play().catch(() => {});
-      if (pl[on] && curUrl) { if (!iOS) pl[on].volume = 0.85; pl[on].play().catch(() => {}); }
-      if (ctx && boxOn) ctx.resume();
-    },
-    toggle() { muted = !muted; muted ? (this.pause(), paused = false) : this.resume(); return muted; },
+    pause() { if (audio) audio.pause(); if (ctx) ctx.suspend(); },
+    resume() { if (muted) return; if (audio) audio.play().catch(() => {}); if (ctx) ctx.resume(); },
+    toggle() { muted = !muted; muted ? this.pause() : this.resume(); return muted; },
   };
 })();
 const muteIco = $('#muteIco');
@@ -542,8 +420,6 @@ else {
     }
   });
 }
-
-clips.ready.then(() => { if (running && cur >= 0) music.slide(cur); });
 
 function begin() {
   if (running) return;

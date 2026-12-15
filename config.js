@@ -25,9 +25,6 @@ window.WRAPPED = {
   photos: 117,
   photoDays: 22,
   topPhotoDay: "Crystal Cove, May 23 (19 photos)",
-  cdSongs: 16,
-  cdMinutes: 60,
-  cdArtists: 13,
 
   // ---- Assumptions behind the calculated stats ---------------------------
   hoursPerDay: 8,               // GUESS: average hours together per day
@@ -66,11 +63,6 @@ window.WRAPPED = {
   personality: {
     name: "The Spontaneous Duo",
     blurb: "Almost nothing was planned. A “wanna hang out?” in the afternoon, an “omw” within the hour, and the night just happened.",
-  },
-  songs: {
-    "Her picks": ["Call on Me", "All the Things She Said", "Ya Soshla S Uma", "Veter s morya dul", "Latch", "Don't You Worry Child", "I Could Be The One", "ALL THE TIME", "Guilty Conscience", "Art Deco"],
-    "Our songs": ["Bulletproof", "Blow", "Judas"],
-    "My picks": ["Something About Us", "Infinity Repeating", "Don't Speak"],
   },
   next: ["Paris", "Tokyo", "Irvine", "A 5k every weekend", "Minecraft with shaders"],
   closing: "Every one of these numbers is my favorite number. Merry Christmas. I love you.",
@@ -112,33 +104,6 @@ window.WRAPPED = {
   // Leave empty to use the built-in music-box tune.
   music: [
     // { src: "music/song1.mp3", title: "Song name" },
-  ],
-
-  // A song for each slide, in slide order, from our Christmas CD.
-  // Each plays Apple's 30-second preview, streamed from Apple (nothing is
-  // stored here). null keeps the song before it playing. If a preview
-  // can't be found, the song before it keeps going, and if none load at
-  // all, the music-box tune plays instead.
-  slideSongs: [
-    /* Hi Anita           */ { title: "Something About Us", artist: "Daft Punk" },
-    /* First photo        */ { title: "All the Things She Said", artist: "t.A.T.u." },
-    /* Days together      */ { title: "Latch", artist: "Disclosure" },
-    /* Biggest month      */ { title: "Call on Me", artist: "Eric Prydz", prefer: "radio" },
-    /* Favorite day       */ null,
-    /* Minutes together   */ { title: "Veter s morya dul", artist: "Natali", titles: ["Ветер с моря дул"], artists: ["Натали"] },
-    /* Who made the move  */ { title: "Blow", artist: "Kesha", artists: ["Ke$ha"] },
-    /* Kisses             */ { title: "Judas", artist: "Lady Gaga" },
-    /* Hugs               */ { title: "Don't You Worry Child", artist: "Swedish House Mafia" },
-    /* Shlep overs        */ { title: "Guilty Conscience", artist: "070 Shake", prefer: "tame impala" },
-    /* Penny              */ { title: "Bulletproof", artist: "La Roux" },
-    /* Food report        */ { title: "ALL THE TIME", artist: "John Summit", artists: ["The Chainsmokers"] },
-    /* Caught on camera   */ { title: "Art Deco", artist: "Lana Del Rey" },
-    /* Top adventures     */ { title: "Infinity Repeating", artist: "Daft Punk" },
-    /* Top texts          */ { title: "Don't Speak", artist: "No Doubt" },
-    /* Our soundtrack     */ { title: "Ya Soshla S Uma", artist: "t.A.T.u.", titles: ["Я сошла с ума"], artists: ["Тату"] },
-    /* Couple type        */ null,
-    /* Coming up in 2027  */ null,
-    /* The end            */ { title: "I Could Be The One", artist: "Avicii", artists: ["Nicky Romero"] },
   ],
 
   slideSeconds: 7,
