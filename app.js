@@ -79,7 +79,7 @@ if (mvals) add('t-mint', `
   ${rv(0, 'Our biggest month', 'p', 'kick')}
   ${rv(1, `${MONTHS_LONG[mtop]} was peak us`, 'h2')}
   ${rv(2, `${fmt(mmax)} days together in ${MONTHS_LONG[mtop]}.${mvals[3] === 0 ? ' April was long distance. We don’t talk about April.' : ''}`, 'p', 'sub')}
-  ${barChart(mvals, MONTHS.map(m => m[0]), mtop)}`, {dur: 8});
+  ${barChart(mvals, MONTHS.map(m => m[0]), mtop)}`, {dur: 8, bg: `${C.year}-${String(mtop + 1).padStart(2, '0')}-`});
 
 if (C.weekdays) {
   const wl = Object.keys(C.weekdays), wv = wl.map(k => +C.weekdays[k] || 0), wm = Math.max(...wv);
@@ -225,9 +225,35 @@ const MINI = [
   ['-9%','7%','-9deg','34%'],['74%','5%','8deg','34%'],['-12%','38%','6deg','30%'],
   ['80%','36%','-7deg','30%'],['-6%','72%','5deg','34%'],['72%','74%','-10deg','34%']];
 const TINTS = [['#ffd1df','#ff8fb0'],['#e6dcff','#b6a3ff'],['#d4f5e6','#7fd8b2'],['#fff1b8','#ffc95c'],['#d6ecff','#8cc4f2'],['#ffdcc8','#ff9e7a']];
+/* Each slide gets six photos. Photos are handed out in date order, so the
+   collages move through the year as the story goes, and a photo only comes
+   back once every other photo has had a turn. A slide can ask for one month
+   (bg: '2026-09-') and gets that month's photos first. */
+const SETS = (() => {
+  const uses = pool.map(() => 0), sets = [];
+  let cursor = 0, prev = [];
+  const pick = (idx, want) => {
+    const order = idx.map((p, j) => [p, j])
+      .sort((a, b) => uses[a[0]] - uses[b[0]] || a[1] - b[1]).map(a => a[0]);
+    return order.filter(p => !prev.includes(p)).slice(0, want);
+  };
+  S.forEach(sl => {
+    if (sl.noBg || !pool.length) { sets.push([]); return; }
+    let got = [];
+    if (sl.bg) got = pick(pool.map((_, i) => i).filter(i => pool[i].includes(sl.bg)), MINI.length);
+    const rest = pool.map((_, i) => (cursor + i) % pool.length).filter(i => !got.includes(i));
+    const more = pick(rest, MINI.length - got.length);
+    if (more.length) cursor = (more[more.length - 1] + 1) % pool.length;
+    got = got.concat(more);
+    got.forEach(i => uses[i]++);
+    prev = got; sets.push(got.map(i => pool[i]));
+  });
+  return sets;
+})();
 function bgCollage(n) {
+  const set = SETS[n] || [];
   return `<div class="bgc">${MINI.map(([l, t, r, w], k) => {
-    const src = pool.length ? pool[(n * MINI.length + k) % pool.length] : '';
+    const src = set[k] || '';
     const [a, b] = TINTS[(n + k) % TINTS.length];
     return `<div class="mini" style="left:${l};top:${t};--r:${r};--w:${w};--i:${k};--a:${a};--b:${b}"><div>${src ? `<img src="${esc(src)}" alt="" decoding="async">` : ''}</div></div>`;
   }).join('')}</div>`;
