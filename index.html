@@ -69,6 +69,16 @@ h2{font-size:clamp(30px,8.6vw,40px)}
 .blob{position:absolute;border-radius:47% 53% 61% 39%/45% 41% 59% 55%;background:var(--c);width:var(--s);height:var(--s);opacity:.55;animation:spin 18s linear infinite;pointer-events:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 
+/* background collage */
+.bgc{position:absolute;inset:0;pointer-events:none;z-index:0}
+.bgc:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 62% 48% at 50% 54%,var(--bgc) 55%,transparent 100%)}
+.mini{position:absolute;width:var(--w);background:#fff;padding:5px 5px 15px;border-radius:4px;box-shadow:0 8px 18px #4a0a2430;transform:rotate(var(--r));animation:pop .8s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:calc(var(--i)*.09s)}
+.mini div{aspect-ratio:1;border-radius:2px;overflow:hidden;position:relative;background:linear-gradient(135deg,var(--a),var(--b))}
+.mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@keyframes pop{from{opacity:0;transform:scale(.6) rotate(0)}to{opacity:1;transform:rotate(var(--r))}}
+.slide>:not(.bgc):not(.stk):not(.blob){position:relative;z-index:2}
+.stk{z-index:2}.blob{z-index:1}
+
 /* month bars */
 .months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;align-items:end;height:200px;margin-top:22px}
 .months div{display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:6px;font:700 12px Fredoka,sans-serif}

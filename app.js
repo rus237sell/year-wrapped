@@ -122,6 +122,20 @@ add('t-butter', `
     ${rv(4, `${cnt(D.hungry)}<span>times someone said “I'm hungry”</span>`)}
   </div>`);
 
+/* background collage on every slide */
+const pool = (C.collage || []).filter(Boolean);
+const MINI = [
+  ['-9%','7%','-9deg','34%'],['74%','5%','8deg','34%'],['-12%','38%','6deg','30%'],
+  ['80%','36%','-7deg','30%'],['-6%','72%','5deg','34%'],['72%','74%','-10deg','34%']];
+const TINTS = [['#ffd1df','#ff8fb0'],['#e6dcff','#b6a3ff'],['#d4f5e6','#7fd8b2'],['#fff1b8','#ffc95c'],['#d6ecff','#8cc4f2'],['#ffdcc8','#ff9e7a']];
+function bgCollage(n) {
+  return `<div class="bgc">${MINI.map(([l, t, r, w], k) => {
+    const src = pool.length ? pool[(n * MINI.length + k) % pool.length] : '';
+    const [a, b] = TINTS[(n + k) % TINTS.length];
+    return `<div class="mini" style="left:${l};top:${t};--r:${r};--w:${w};--i:${k};--a:${a};--b:${b}"><div>${src ? `<img src="${esc(src)}" alt="">` : ''}</div></div>`;
+  }).join('')}</div>`;
+}
+
 const tints = [['#ffb8cb','#e8346a'],['#d9ccff','#8f7bff'],['#bff0d9','#38b98a'],['#ffe788','#ffa53d'],['#bfe4ff','#4d9de0'],['#ffc9a8','#ff7a59']];
 const spots = [
   ['4%','2%','-7deg','50%'],['48%','6%','6deg','48%'],['22%','30%','3deg','52%'],
@@ -137,7 +151,7 @@ add('t-pink', `
     return `<figure class="pol" style="left:${l};top:${t};--r:${r};--w:${w};--i:${i};--a:${a};--b:${b};margin:0">
       <div class="ph">${g.src ? `<img src="${esc(g.src)}" alt="">` : ''}${HEART}</div>
       <p>${esc(g.caption)}</p></figure>`;
-  }).join('')}</div>`);
+  }).join('')}</div>`, {noBg: true});
 
 if (C.topFive && C.topFive.items) add('t-mint', `
   ${stk(STAR, '--s:40px;--c:#ffe788;right:30px;top:96px')}
@@ -205,7 +219,7 @@ function show(i, x = '50%', y = '50%') {
   el = document.createElement('section');
   el.className = `slide ${S[i].theme} in`;
   el.style.setProperty('--x', x); el.style.setProperty('--y', y);
-  el.innerHTML = S[i].html;
+  el.innerHTML = (S[i].noBg ? '' : bgCollage(i)) + S[i].html;
   stage.appendChild(el);
   if (old) { old.classList.remove('in'); old.classList.add('out'); setTimeout(() => old.remove(), 800); }
   fills.forEach((f, k) => f.style.width = k < i ? '100%' : '0');

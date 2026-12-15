@@ -68,6 +68,11 @@ window.WRAPPED = {
     { src: "photos/06.jpg", caption: "Us, lately" },
   ],
 
+  // Photos scattered in the background of every slide. Add as many as you
+  // like; each slide shows a different handful. Missing files show as soft
+  // colored blocks.
+  collage: Array.from({ length: 24 }, (_, i) => `photos/c${String(i + 1).padStart(2, "0")}.jpg`),
+
   // ---- Music --------------------------------------------------------------
   // Put MP3 files in the music/ folder and list them here; they play in order
   // and loop. Leave the list empty to use the built-in music-box tune.
