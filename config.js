@@ -114,5 +114,32 @@ window.WRAPPED = {
     // { src: "music/song1.mp3", title: "Song name" },
   ],
 
+  // A song for each slide, in slide order, from our Christmas CD.
+  // Each plays Apple's 30-second preview, streamed from Apple (nothing is
+  // stored here). null keeps the song before it playing. If a preview
+  // can't be found, the song before it keeps going, and if none load at
+  // all, the music-box tune plays instead.
+  slideSongs: [
+    /* Hi Anita           */ { title: "Something About Us", artist: "Daft Punk" },
+    /* First photo        */ { title: "All the Things She Said", artist: "t.A.T.u." },
+    /* Days together      */ { title: "Latch", artist: "Disclosure" },
+    /* Biggest month      */ { title: "Call on Me", artist: "Eric Prydz", prefer: "radio" },
+    /* Favorite day       */ null,
+    /* Minutes together   */ { title: "Veter s morya dul", artist: "Natali", titles: ["Ветер с моря дул"], artists: ["Натали"] },
+    /* Who made the move  */ { title: "Blow", artist: "Kesha", artists: ["Ke$ha"] },
+    /* Kisses             */ { title: "Judas", artist: "Lady Gaga" },
+    /* Hugs               */ { title: "Don't You Worry Child", artist: "Swedish House Mafia" },
+    /* Shlep overs        */ { title: "Guilty Conscience", artist: "070 Shake", prefer: "tame impala" },
+    /* Penny              */ { title: "Bulletproof", artist: "La Roux" },
+    /* Food report        */ { title: "ALL THE TIME", artist: "John Summit", artists: ["The Chainsmokers"] },
+    /* Caught on camera   */ { title: "Art Deco", artist: "Lana Del Rey" },
+    /* Top adventures     */ { title: "Infinity Repeating", artist: "Daft Punk" },
+    /* Top texts          */ { title: "Don't Speak", artist: "No Doubt" },
+    /* Our soundtrack     */ { title: "Ya Soshla S Uma", artist: "t.A.T.u.", titles: ["Я сошла с ума"], artists: ["Тату"] },
+    /* Couple type        */ null,
+    /* Coming up in 2027  */ null,
+    /* The end            */ { title: "I Could Be The One", artist: "Avicii", artists: ["Nicky Romero"] },
+  ],
+
   slideSeconds: 7,
 };

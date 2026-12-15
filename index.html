@@ -153,6 +153,8 @@ ol.top5 li:before{content:counter(n);flex:none;width:34px;height:34px;border-rad
 @keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
 #hint{font-size:14px;opacity:.85}
 .tip{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:13px;font-weight:800;opacity:.85}
+#np{position:absolute;z-index:21;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:86%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#ffffffc4;color:#3b2a3a;border-radius:30px;padding:5px 14px;font:600 12px Fredoka,sans-serif;pointer-events:none;transition:opacity .4s}
+#np.off{opacity:0}
 #pause{position:absolute;z-index:22;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .2s}
 #pause.on{opacity:1}
 #pause span{background:#0000004d;color:#fff;border-radius:30px;padding:8px 18px;font:700 15px Fredoka,sans-serif}
@@ -169,6 +171,7 @@ ol.top5 li:before{content:counter(n);flex:none;width:34px;height:34px;border-rad
   </div>
   <div id="stage"></div>
   <div id="pause"><span>Paused</span></div>
+  <div id="np" class="off" aria-live="off"></div>
   <section id="gate">
     <div id="lock" class="hide">
       <h1>Hi you.</h1>
